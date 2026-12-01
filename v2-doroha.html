@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KalushBus — Україна – Чехія</title>
+<meta name="description" content="Пасажирські перевезення Україна – Чехія. Маршрут, розклад, бронювання місця у Viber.">
+<link rel="icon" href="logo-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0E1830;--night2:#16233F;--road:#2A3A5E;--text:#E8EDF7;--mute:#9AA8C4;--gold:#E3BE5E;--blue:#3E72E0;--red:#E2395A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--text);font:400 17px/1.65 "Onest",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 19px "Unbounded"}
+.brand img{width:50px}
+.brand span{color:var(--red)}
+.top-call{text-decoration:none;font-weight:700;color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:50px 0 70px}
+.hero h1{font:800 clamp(34px,5.6vw,62px)/1.05 "Unbounded";letter-spacing:-.02em}
+.hero p{color:var(--mute);margin:20px 0 30px;max-width:46ch;font-size:18px}
+.hero .emblem{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 0 40px rgba(227,190,94,.25))}
+.btn{display:inline-block;background:var(--gold);color:var(--night);font:700 17px "Onest";padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#F0CC6C}
+.ghost{margin-left:10px;color:var(--text);font-weight:500}
+h2{font:700 clamp(24px,3.4vw,34px)/1.2 "Unbounded";margin-bottom:28px}
+section{padding:60px 0}
+/* road spine */
+.road{position:relative;padding-left:64px}
+.road::before{content:"";position:absolute;left:22px;top:6px;bottom:6px;width:6px;border-radius:3px;background:var(--road)}
+.road::after{content:"";position:absolute;left:24px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--gold) 0 14px,transparent 14px 28px)}
+.stop{position:relative;padding:0 0 34px}
+.stop:last-child{padding-bottom:0}
+.stop::before{content:"";position:absolute;left:-50px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--night);border:3px solid var(--gold);z-index:1}
+.stop.big::before{background:var(--gold);width:22px;height:22px;left:-52px}
+.stop h3{font:700 20px "Unbounded"}
+.stop p{color:var(--mute);font-size:15px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--night2);border-radius:18px;padding:26px}
+.card h3{font:700 18px "Unbounded";margin-bottom:12px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.card dt{color:var(--mute)}
+.card dd{font-weight:700}
+.salon{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.salon img{width:100%;border-radius:20px;display:block}
+.perks{display:grid;gap:18px}
+.perk b{display:block;font:700 17px "Unbounded";margin-bottom:6px;color:var(--gold)}
+.perk p{color:var(--mute);font-size:15px}
+form{background:var(--night2);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+label.full,form .full{grid-column:1/-1}
+input,select{font:500 16px "Onest";color:var(--text);background:var(--night);border:1.5px solid var(--road);border-radius:12px;padding:13px 14px}
+input::placeholder{color:#5D6C8C}
+#msg{font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--road);padding:34px 0 96px;color:var(--mute);font-size:15px}
+footer a{color:var(--text);font-weight:700}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;display:none;gap:10px}
+.dock a{flex:1;text-align:center;padding:14px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--night)}
+.dock a.w{background:#1FA855;color:#fff}
+.dock a.v{background:#7360F2;color:#fff}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding-top:20px}
+  .hero .emblem{order:-1;max-width:180px;justify-self:start}
+  .cards,.salon,form{grid-template-columns:1fr}
+  .dock{display:flex}.top-call{display:none}
+  .ghost{display:block;margin:14px 0 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#"><img src="logo-emblem.png" alt="">Kalush<span>Bus</span></a>
+    <a class="top-call" href="tel:+380687459345">+380 68 745 93 45</a>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>Ближче до рідних</h1>
+      <p>Україна – Чехія без зайвих пересадок, від 120 €. Регулярні рейси на Mercedes-Benz Sprinter, бронювання напряму в перевізника. Виїзд з України у вівторок і суботу, з Чехії — у четвер і неділю.</p>
+      <a class="btn" href="#booking">Забронювати місце</a><a class="ghost" href="#route">Подивитися маршрут</a>
+    </div>
+    <img class="emblem" src="logo-emblem.png" alt="Емблема KalushBus">
+  </div>
+</div>
+
+<section id="route">
+  <div class="wrap">
+    <h2>Звідки забираємо</h2>
+    <div class="road">
+      <div class="stop big"><h3>Україна</h3><p>Івано-Франківська і Львівська області, частково Чернівецька й Тернопільська</p></div>
+      <div class="stop"><h3>Польща</h3><p>Перемишль, Жешув, Тарнов, Краків, Катовіце, Гливиці, Тихи, Бельсько-Бяла, Жори, Рибник, Ополе, Вроцлав і околиці до 50 км</p></div>
+      <div class="stop big"><h3>Чехія</h3><p>Усі куточки Чехії за домовленістю: Прага, Острава, Пльзень, Мост та інші міста</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Розклад</h2>
+    <div class="cards">
+      <div class="card"><h3>Виїзд з України</h3><dl><dt>Дні</dt><dd>вівторок, субота</dd><dt>Міста</dt><dd>Калуш, Франківськ, Львів та області</dd><dt>Ціна</dt><dd>від 120 €</dd></dl></div>
+      <div class="card"><h3>Виїзд з Чехії</h3><dl><dt>Дні</dt><dd>четвер, неділя</dd><dt>Міста</dt><dd>уся Чехія за домовленістю</dd><dt>Ціна</dt><dd>від 120 €</dd></dl></div>
+    </div>
+    <p style="color:var(--mute);margin-top:16px;font-size:15px">Є експрес-рейс Івано-Франківськ → Прага з мінімумом зупинок. Рейси Польща – Україна — за окремим графіком. Час виїзду уточнюйте під час бронювання.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap salon">
+    <img src="salon.jpg" alt="Салон мікроавтобуса KalushBus: шкіряні сидіння, підсвітка, екран">
+    <div>
+      <h2>Салон преміум-класу</h2>
+      <div class="perks">
+        <div class="perk"><b>Зручні сидіння</b><p>Шкіряні крісла з підголівниками і досвідчені водії за кермом.</p></div>
+        <div class="perk"><b>Кондиціонер, Wi-Fi, зарядки</b><p>Можна працювати, дивитися фільми й не сідає телефон.</p></div>
+        <div class="perk"><b>Посилки й речі</b><p>Беремо передачі. По Україні відправляємо посилки адресною доставкою, Новою поштою або Укрпоштою.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap">
+    <h2>Забронювати місце</h2>
+    <form id="f">
+      <label>Ваше ім'я<input name="name" required autocomplete="name"></label>
+      <label>Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+380"></label>
+      <label>Напрямок<select name="dir"><option>Україна → Чехія</option><option>Чехія → Україна</option><option>Україна → Польща</option><option>Польща → Україна</option><option>Посилка</option></select></label>
+      <label>Дата поїздки<input name="date" type="date" required></label>
+      <label class="full">Кількість місць<input name="seats" type="number" min="1" max="10" value="1"></label>
+      <div class="full"><button class="btn" type="submit">Надіслати заявку у Viber</button></div>
+      <p class="full" id="msg" role="status">Заявка відкриється у Viber уже заповненою — залишиться натиснути «Надіслати».</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">KalushBus, Віктор Петрів. Viber, WhatsApp, Telegram: <a href="viber://chat?number=%2B420776479525">+420 776 479 525</a>, <a href="https://t.me/+380687459345">+380 68 745 93 45</a>. <a href="https://www.instagram.com/kalushbus/">Instagram</a></div>
+</footer>
+<nav class="dock" aria-label="Швидкий зв'язок"><a href="tel:+380687459345">Подзвонити</a><a class="v" href="viber://chat?number=%2B420776479525">Viber</a><a class="w" href="https://wa.me/380687459345">WhatsApp</a></nav>
+<script>
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const d=new FormData(e.target);
+  const t=`Заявка на поїздку\nІм'я: ${d.get('name')}\nТелефон: ${d.get('phone')}\nНапрямок: ${d.get('dir')}\nДата: ${d.get('date')}\nМісць: ${d.get('seats')}`;
+  location.href='viber://chat?number=%2B420776479525&draft='+encodeURIComponent(t);
+  document.getElementById('msg').textContent='Заявку підготовлено. Якщо Viber не відкрився — подзвоніть: +380 68 745 93 45.';
+});
+</script>
+</body>
+</html>
